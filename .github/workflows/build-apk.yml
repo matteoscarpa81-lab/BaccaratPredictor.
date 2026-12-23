@@ -22,7 +22,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract project
-        run: unzip -q BaccaratPredictor.zip
+        run: unzip -q BaccaratPredictor-v1.1.zip
 
       - run: /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
 
@@ -32,6 +32,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: BaccaratPredictor
+          name: BaccaratPredictor-v1.1
           path: BaccaratPredictor/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
