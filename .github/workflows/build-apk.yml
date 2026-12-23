@@ -1,4 +1,4 @@
-name: Evolution Baccarat AI 13.0
+name: Evolution Baccarat AI 14.0
 
 on:
   workflow_dispatch:
@@ -21,7 +21,7 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - run: unzip -q EvolutionBaccaratAI-v13.0.zip
+      - run: unzip -q EvolutionBaccaratAI-v14.0.zip
 
       - run: /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
 
@@ -31,6 +31,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: EvolutionBaccaratAI-13.0
+          name: EvolutionBaccaratAI-14.0
           path: EvolutionBaccaratAI/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
