@@ -1,4 +1,4 @@
-name: Build APK
+name: Evolution Baccarat AI 13.0
 
 on:
   workflow_dispatch:
@@ -21,17 +21,16 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract project
-        run: unzip -q BaccaratPredictor-v1.1.zip
+      - run: unzip -q EvolutionBaccaratAI-v13.0.zip
 
       - run: /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
 
       - name: Build APK
-        working-directory: BaccaratPredictor
+        working-directory: EvolutionBaccaratAI
         run: gradle --no-daemon assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
-          name: BaccaratPredictor-v1.1
-          path: BaccaratPredictor/app/build/outputs/apk/debug/*.apk
+          name: EvolutionBaccaratAI-13.0
+          path: EvolutionBaccaratAI/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
